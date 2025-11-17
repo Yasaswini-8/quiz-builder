@@ -41,7 +41,6 @@ export const getSubjects = async() =>{
     return response.data
   } catch (error) {
     console.error(error)
-
   }
 }
 
@@ -51,7 +50,6 @@ export const updateQuestion = async(id, question) =>{
     return response.data
   } catch (error) {
     console.error(error)
-
   }
 }
 

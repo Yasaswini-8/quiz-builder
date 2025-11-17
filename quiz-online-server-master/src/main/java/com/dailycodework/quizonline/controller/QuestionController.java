@@ -20,7 +20,7 @@ import static org.springframework.http.HttpStatus.CREATED;
  * @author Simpson Alfred
  */
 
-@CrossOrigin("http://localhost:5173")
+@CrossOrigin(origins = { "http://localhost:5173", "http://localhost", "http://frontend" })
 @RestController
 @RequestMapping("/api/quizzes")
 @RequiredArgsConstructor
@@ -28,13 +28,13 @@ public class QuestionController {
     private final IQuestionService questionService;
 
     @PostMapping("/create-new-question")
-    public ResponseEntity<Question> createQuestion(@Valid @RequestBody Question question){
+    public ResponseEntity<Question> createQuestion(@Valid @RequestBody Question question) {
         Question createdQuestion = questionService.createQuestion(question);
         return ResponseEntity.status(CREATED).body(createdQuestion);
     }
 
     @GetMapping("/all-questions")
-    public ResponseEntity<List<Question>> getAllQuestions(){
+    public ResponseEntity<List<Question>> getAllQuestions() {
         List<Question> questions = questionService.getAllQuestions();
         return ResponseEntity.ok(questions);
     }
@@ -42,9 +42,9 @@ public class QuestionController {
     @GetMapping("/question/{id}")
     public ResponseEntity<Question> getQuestionById(@PathVariable Long id) throws ChangeSetPersister.NotFoundException {
         Optional<Question> theQuestion = questionService.getQuestionById(id);
-        if (theQuestion.isPresent()){
+        if (theQuestion.isPresent()) {
             return ResponseEntity.ok(theQuestion.get());
-        }else {
+        } else {
             throw new ChangeSetPersister.NotFoundException();
         }
     }
@@ -57,19 +57,20 @@ public class QuestionController {
     }
 
     @DeleteMapping("/question/{id}/delete")
-    public ResponseEntity<Void> deleteQuestion(@PathVariable Long id){
+    public ResponseEntity<Void> deleteQuestion(@PathVariable Long id) {
         questionService.deleteQuestion(id);
         return ResponseEntity.noContent().build();
     }
+
     @GetMapping("/subjects")
-    public ResponseEntity<List<String>> getAllSubjects(){
+    public ResponseEntity<List<String>> getAllSubjects() {
         List<String> subjects = questionService.getAllSubjects();
         return ResponseEntity.ok(subjects);
     }
 
     @GetMapping("/quiz/fetch-questions-for-user")
     public ResponseEntity<List<Question>> getQuestionsForUser(
-            @RequestParam Integer numOfQuestions, @RequestParam String subject){
+            @RequestParam Integer numOfQuestions, @RequestParam String subject) {
         List<Question> allQuestions = questionService.getQuestionsForUser(numOfQuestions, subject);
 
         List<Question> mutableQuestions = new ArrayList<>(allQuestions);

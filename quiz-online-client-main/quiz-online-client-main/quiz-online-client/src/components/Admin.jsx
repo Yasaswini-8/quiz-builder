@@ -1,19 +1,195 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 
 const Admin = () => {
 	return (
-		<section className="container">
-			<h2 className="mt-5">Welcome to admin home page</h2>
-			<hr />
-			<nav className="nav flex-column">
-				<Link to={"/create-quiz"} className="nav-link">
-					Create a New Quiz
-				</Link>
-				<Link to={"/all-quizzes"} className="nav-link">
-					Manage existing Quizes
-				</Link>
-			</nav>
+		<section className="admin-3d container">
+			<div className="admin-card-3d">
+				<h2 className="admin-title mt-5">Welcome to Admin Dashboard</h2>
+				<hr className="admin-divider" />
+				
+				<div className="admin-options">
+					<Link to={"/create-quiz"} className="admin-option-card create-card">
+						<div className="option-content">
+							<div className="option-icon">+</div>
+							<h3>Create Quiz</h3>
+							<p>Add new questions to the quiz database</p>
+						</div>
+					</Link>
+					
+					<Link to={"/all-quizzes"} className="admin-option-card manage-card">
+						<div className="option-content">
+							<div className="option-icon">⚙️</div>
+							<h3>Manage Quizzes</h3>
+							<p>View, edit, or delete existing quizzes</p>
+						</div>
+					</Link>
+				</div>
+				
+				<div className="subject-showcase-admin">
+					<h3>Popular Subjects</h3>
+					<div className="subject-grid">
+						<div className="subject-item math-bg">
+							<span>Mathematics</span>
+						</div>
+						<div className="subject-item history-bg">
+							<span>History</span>
+						</div>
+						<div className="subject-item geography-bg">
+							<span>Geography</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<style>{`
+				.admin-3d {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					min-height: 80vh;
+					perspective: 1000px;
+					background: linear-gradient(135deg, #c3cfe2 0%, #f5f7fa 100%);
+					padding: 20px;
+				}
+				
+				.admin-card-3d {
+					background: rgba(255, 255, 255, 0.9);
+					border-radius: 20px;
+					padding: 40px;
+					box-shadow: 
+						0 20px 40px rgba(0, 0, 0, 0.2),
+						0 10px 20px rgba(0, 0, 0, 0.1);
+					transform-style: preserve-3d;
+					transform: rotateX(5deg);
+					transition: transform 0.3s ease;
+					border: 1px solid rgba(0,0,0,0.1);
+					max-width: 800px;
+					width: 100%;
+				}
+				
+				.admin-card-3d:hover {
+					transform: rotateX(0deg) translateY(-10px);
+				}
+				
+				.admin-title {
+					color: #4a4a8a;
+					text-align: center;
+					font-size: 2.5rem;
+					margin-bottom: 20px;
+					transform: translateZ(20px);
+				}
+				
+				.admin-divider {
+					border-top: 2px solid rgba(102, 126, 234, 0.3);
+					margin: 30px 0;
+					transform: translateZ(10px);
+				}
+				
+				.admin-options {
+					display: flex;
+					gap: 30px;
+					flex-wrap: wrap;
+					justify-content: center;
+					margin-bottom: 40px;
+				}
+				
+				.admin-option-card {
+					flex: 1;
+					min-width: 250px;
+					border-radius: 15px;
+					padding: 30px;
+					text-decoration: none;
+					color: white;
+					transition: all 0.3s ease;
+					transform-style: preserve-3d;
+					transform: translateZ(15px);
+					box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+				}
+				
+				.admin-option-card:hover {
+					transform: translateZ(25px) translateY(-10px);
+					box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+				}
+				
+				.create-card {
+					background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				}
+				
+				.manage-card {
+					background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+				}
+				
+				.option-content {
+					text-align: center;
+				}
+				
+				.option-icon {
+					font-size: 3rem;
+					margin-bottom: 15px;
+				}
+				
+				.option-content h3 {
+					font-size: 1.8rem;
+					margin-bottom: 15px;
+					transform: translateZ(10px);
+				}
+				
+				.option-content p {
+					font-size: 1.1rem;
+					opacity: 0.9;
+					transform: translateZ(5px);
+				}
+				
+				.subject-showcase-admin {
+					background: rgba(102, 126, 234, 0.1);
+					border-radius: 15px;
+					padding: 20px;
+					transform: translateZ(10px);
+				}
+				
+				.subject-showcase-admin h3 {
+					color: #4a4a8a;
+					text-align: center;
+					margin-bottom: 20px;
+				}
+				
+				.subject-grid {
+					display: flex;
+					gap: 15px;
+					justify-content: center;
+					flex-wrap: wrap;
+				}
+				
+				.subject-item {
+					padding: 15px 25px;
+					border-radius: 10px;
+					color: white;
+					font-weight: bold;
+					box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+				}
+				
+				.math-bg {
+					background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+				}
+				
+				.history-bg {
+					background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+				}
+				
+				.geography-bg {
+					background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+				}
+				
+				@media (max-width: 768px) {
+					.admin-options {
+						flex-direction: column;
+					}
+					
+					.admin-option-card {
+						width: 100%;
+					}
+				}
+			`}</style>
 		</section>
 	)
 }

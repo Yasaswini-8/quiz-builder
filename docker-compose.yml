@@ -1,0 +1,44 @@
+services:
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: quiz-db
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: quiz-online
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+  # Spring Boot Backend
+  backend:
+    build:
+      context: ./quiz-online-server-master
+      dockerfile: Dockerfile
+    container_name: quiz-backend
+    ports:
+      - "9192:9192"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/quiz-online
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: admin
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./quiz-online-client-main/quiz-online-client-main/quiz-online-client
+      dockerfile: Dockerfile
+    container_name: quiz-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:
