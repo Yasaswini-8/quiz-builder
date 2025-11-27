@@ -1,6 +1,21 @@
-import { NavLink } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { getCurrentUser, logout } from "../../../utils/QuizService"
 
 const Navbar = () => {
+	const [currentUser, setCurrentUser] = useState(null);
+	const navigate = useNavigate();
+
+	useEffect(() => {
+		setCurrentUser(getCurrentUser());
+	}, []);
+
+	const logOut = () => {
+		logout();
+		setCurrentUser(null);
+		navigate("/login");
+	};
+
 	return (
 		<nav className="navbar-3d navbar-expand-lg px-5 shadow sticky-top">
 			<div className="container-fluid">
@@ -21,17 +36,40 @@ const Navbar = () => {
 				</button>
 				<div className="collapse navbar-collapse" id="navbarNav">
 					<ul className="navbar-nav ml-auto">
-						<li className="nav-item-3d">
-							<NavLink className="nav-link-3d" to={"/admin"}>
-								Admin
-							</NavLink>
-						</li>
+						{!currentUser && (
+							<>
+								<li className="nav-item-3d">
+									<NavLink className="nav-link-3d" to={"/login"}>
+										Login
+									</NavLink>
+								</li>
+								<li className="nav-item-3d">
+									<NavLink className="nav-link-3d" to={"/register"}>
+										Register
+									</NavLink>
+								</li>
+							</>
+						)}
 
-						<li className="nav-item-3d">
-							<NavLink className="nav-link-3d" to={"/quiz-stepper"}>
-								Take Quiz
-							</NavLink>
-						</li>
+						{currentUser && (
+							<>
+								<li className="nav-item-3d">
+									<NavLink className="nav-link-3d" to={"/admin"}>
+										Admin
+									</NavLink>
+								</li>
+								<li className="nav-item-3d">
+									<NavLink className="nav-link-3d" to={"/quiz-stepper"}>
+										Take Quiz
+									</NavLink>
+								</li>
+								<li className="nav-item-3d">
+									<span className="nav-link-3d" onClick={logOut} style={{cursor: 'pointer'}}>
+										Logout ({currentUser.username})
+									</span>
+								</li>
+							</>
+						)}
 					</ul>
 				</div>
 			</div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const Admin = () => {
+
 	return (
 		<section className="admin-3d container">
 			<div className="admin-card-3d">
@@ -29,13 +30,13 @@ const Admin = () => {
 					<h3>Popular Subjects</h3>
 					<div className="subject-grid">
 						<div className="subject-item math-bg">
-							<span>Mathematics</span>
+							<span>∑ Mathematics</span>
 						</div>
 						<div className="subject-item history-bg">
-							<span>History</span>
+							<span>🏛 History</span>
 						</div>
 						<div className="subject-item geography-bg">
-							<span>Geography</span>
+							<span>🌍 Geography</span>
 						</div>
 					</div>
 				</div>
@@ -48,7 +49,7 @@ const Admin = () => {
 					align-items: center;
 					min-height: 80vh;
 					perspective: 1000px;
-					background: linear-gradient(135deg, #c3cfe2 0%, #f5f7fa 100%);
+					background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 					padding: 20px;
 				}
 				
@@ -169,15 +170,42 @@ const Admin = () => {
 				}
 				
 				.math-bg {
-					background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+					background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+					min-width: 150px;
+					text-align: center;
+					background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M16 4h2a2 2 0 0 1 2 2v1h-2V6h-2V4zM4 6a2 2 0 0 1 2-2h2v2H6v1H4V6zm2 4H4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10h-2v10H6V10zm4-2h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1z"/></svg>');
+					background-repeat: no-repeat;
+					background-position: 10px center;
+					background-size: 24px;
+					padding-left: 40px;
+					display: flex;
+					align-items: center;
 				}
 				
 				.history-bg {
-					background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+					background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+					min-width: 150px;
+					text-align: center;
+					background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>');
+					background-repeat: no-repeat;
+					background-position: 10px center;
+					background-size: 24px;
+					padding-left: 40px;
+					display: flex;
+					align-items: center;
 				}
 				
 				.geography-bg {
-					background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+					background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+					min-width: 150px;
+					text-align: center;
+					background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>');
+					background-repeat: no-repeat;
+					background-position: 10px center;
+					background-size: 24px;
+					padding-left: 40px;
+					display: flex;
+					align-items: center;
 				}
 				
 				@media (max-width: 768px) {

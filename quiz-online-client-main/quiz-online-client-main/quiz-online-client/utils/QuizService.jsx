@@ -1,8 +1,34 @@
 import axios from "axios"
 
+// Get token from localStorage
+const getAuthToken = () => {
+  const user = localStorage.getItem('user');
+  if (user) {
+    const userData = JSON.parse(user);
+    return `${userData.tokenType} ${userData.accessToken}`;
+  }
+  return null;
+};
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || "";
+
 export const api = axios.create({
-	baseURL: "http://localhost:9192/api/quizzes"
-})
+  baseURL: `${API_BASE_URL || '/api'}/quizzes`
+});
+
+// Add a request interceptor to include auth token
+api.interceptors.request.use(
+  (config) => {
+    const token = getAuthToken();
+    if (token) {
+      config.headers.Authorization = token;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
 export const createQuestion = async(quizQustion) =>{
   try {
@@ -10,6 +36,7 @@ export const createQuestion = async(quizQustion) =>{
     return response.data
   } catch (error) {
     console.error(error)
+    throw error;
   }
 }
 
@@ -50,6 +77,7 @@ export const updateQuestion = async(id, question) =>{
     return response.data
   } catch (error) {
     console.error(error)
+    throw error;
   }
 }
 
@@ -70,3 +98,41 @@ export const deleteQuestion = async(id) =>{
     console.error(error)
   }
 }
+
+// Authentication APIs
+export const login = async(credentials) => {
+  try {
+    const response = await axios.post(`${API_BASE_URL || '/api'}/auth/signin`, credentials);
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
+export const register = async(userData) => {
+  try {
+    const response = await axios.post(`${API_BASE_URL || '/api'}/auth/signup`, userData);
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
+export const logout = () => {
+  localStorage.removeItem('user');
+};
+
+export const getCurrentUser = () => {
+  const user = localStorage.getItem('user');
+  return user ? JSON.parse(user) : null;
+};
+
+export const isAdmin = () => {
+  const user = getCurrentUser();
+  if (user && user.roles) {
+    return user.roles.includes('ROLE_ADMIN') || user.roles.includes('ADMIN');
+  }
+  return false;
+};

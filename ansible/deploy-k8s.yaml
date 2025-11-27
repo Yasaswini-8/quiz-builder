@@ -1,0 +1,59 @@
+---
+- name: Deploy Quiz Application to Kubernetes
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    k8s_namespace: quiz-app
+    app_name: quiz-online
+
+  tasks:
+    - name: Create namespace for the application
+      kubernetes.core.k8s:
+        name: "{{ k8s_namespace }}"
+        api_version: v1
+        kind: Namespace
+        state: present
+
+    - name: Create MySQL deployment and service
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/mysql-deployment.yaml
+        namespace: "{{ k8s_namespace }}"
+
+    - name: Create backend deployment and service
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/backend-deployment.yaml
+        namespace: "{{ k8s_namespace }}"
+
+    - name: Create frontend deployment and service
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/frontend-deployment.yaml
+        namespace: "{{ k8s_namespace }}"
+
+    - name: Wait for pods to be ready
+      kubernetes.core.k8s_info:
+        kind: Pod
+        namespace: "{{ k8s_namespace }}"
+        wait: yes
+        wait_condition:
+          type: Ready
+          status: "True"
+        wait_timeout: 300
+
+    - name: Get frontend service info
+      kubernetes.core.k8s_info:
+        kind: Service
+        name: quiz-frontend
+        namespace: "{{ k8s_namespace }}"
+      register: frontend_service
+
+    - name: Display application access information
+      debug:
+        msg: 
+          - "Quiz Application deployed successfully!"
+          - "Frontend will be accessible via LoadBalancer IP"
+          - "Check service status with: kubectl get svc -n {{ k8s_namespace }}"

@@ -9,6 +9,8 @@ import AddQuestion from "./components/question/AddQuestion"
 import UpdateQuestion from "./components/question/UpdateQuestion"
 import Navbar from "./components/layout/NavBar"
 import Admin from "./components/Admin"
+import Login from "./components/auth/Login"
+import Register from "./components/auth/Register"
 
 function App() {
 	return (
@@ -19,6 +21,8 @@ function App() {
 					<Route path="/" element={<Home />} />
 					<Route path="/quiz-stepper" element={<QuizStepper />} />
 					<Route path="/take-quiz" element={<Quiz />} />
+					<Route path="/login" element={<Login />} />
+					<Route path="/register" element={<Register />} />
 					<Route path="/admin" element={<Admin />} />
 
 					<Route path="/create-quiz" element={<AddQuestion />} />

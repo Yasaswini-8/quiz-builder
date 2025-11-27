@@ -1,0 +1,29 @@
+---
+- name: Build Docker images
+  include_tasks: ../../../build-images.yaml
+
+- name: Deploy application to Kubernetes
+  include_tasks: ../../../deploy-k8s.yaml
+
+- name: Wait for services to be available
+  kubernetes.core.k8s_info:
+    kind: Service
+    namespace: quiz-app
+    wait: yes
+    wait_timeout: 300
+  register: services
+
+- name: Get frontend service external IP
+  kubernetes.core.k8s_info:
+    kind: Service
+    name: quiz-frontend
+    namespace: quiz-app
+  register: frontend_service
+
+- name: Display application access information
+  debug:
+    msg:
+      - "Quiz Application deployed successfully!"
+      - "Frontend service: {{ frontend_service.resources[0].spec.clusterIP }}"
+      - "If using LoadBalancer, check EXTERNAL-IP with: kubectl get svc quiz-frontend -n quiz-app"
+      - "If using Minikube, get URL with: minikube service quiz-frontend -n quiz-app"

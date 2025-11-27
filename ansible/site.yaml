@@ -1,0 +1,33 @@
+---
+- name: Deploy Quiz Online Application with Kubernetes and Ansible
+  hosts: localhost
+  connection: local
+
+  pre_tasks:
+    - name: Check if Kubernetes is accessible
+      kubernetes.core.k8s_auth:
+        host: "{{ k8s_host | default('https://kubernetes.default.svc') }}"
+        api_key: "{{ k8s_api_key | default(omit) }}"
+        kubeconfig: "{{ k8s_kubeconfig | default(omit) }}"
+        context: "{{ k8s_context | default(omit) }}"
+      ignore_errors: yes
+      register: k8s_auth_result
+
+    - name: Fail if Kubernetes is not accessible
+      fail:
+        msg: "Cannot connect to Kubernetes cluster. Please ensure kubectl is configured correctly."
+      when: k8s_auth_result.failed is defined and k8s_auth_result.failed
+
+  roles:
+    - role: setup
+      tags: [setup]
+    - role: deploy
+      tags: [deploy]
+
+  tasks:
+    - name: Display deployment completion message
+      debug:
+        msg: 
+          - "Quiz Online Application deployment completed successfully!"
+          - "The application is now running in Kubernetes"
+          - "Use kubectl to check the status of your pods and services"

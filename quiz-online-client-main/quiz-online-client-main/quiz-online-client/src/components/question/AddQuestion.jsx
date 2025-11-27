@@ -92,11 +92,11 @@ const AddQuestion = () => {
 	const getSubjectColor = (subject) => {
 		switch(subject?.toLowerCase()) {
 			case 'mathematics':
-				return '#ff9a9e';
+				return '#6a11cb';
 			case 'history':
-				return '#a1c4fd';
+				return '#ff758c';
 			case 'geography':
-				return '#d4fc79';
+				return '#f093fb';
 			default:
 				return '#667eea';
 		}
@@ -145,10 +145,24 @@ const AddQuestion = () => {
 									
 									{subject && subject !== "New" && (
 										<div className="subject-preview-selected" style={{ 
-											background: `linear-gradient(135deg, ${getSubjectColor(subject)} 0%, #ffffff 100%)`
+											background: `linear-gradient(135deg, ${getSubjectColor(subject)} 0%, #ffffff 100%)`,
+											borderRadius: '15px',
+											boxShadow: '0 5px 15px rgba(0,0,0,0.1)',
+											padding: '15px',
+											marginTop: '15px',
+											display: 'flex',
+											alignItems: 'center',
+											gap: '10px'
 										}}>
-											<span className="subject-icon-preview">{getSubjectIcon(subject)}</span>
-											<span className="subject-name-preview">{subject}</span>
+											<span className="subject-icon-preview" style={{
+												fontSize: '1.5rem',
+												fontWeight: 'bold',
+												color: 'white'
+											}}>{getSubjectIcon(subject)}</span>
+											<span className="subject-name-preview" style={{
+												fontWeight: 'bold',
+												color: '#4a4a8a'
+											}}>{subject}</span>
 										</div>
 									)}
 								</div>

@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-backend
+  labels:
+    app: quiz-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quiz-backend
+  template:
+    metadata:
+      labels:
+        app: quiz-backend
+    spec:
+      containers:
+      - name: quiz-backend
+        image: quiz-online-backend:latest
+        ports:
+        - containerPort: 9192
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://quiz-db:3306/quiz-online"
+        - name: SPRING_DATASOURCE_USERNAME
+          value: "root"
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: "admin"
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 9192
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 9192
+          initialDelaySeconds: 60
+          periodSeconds: 30
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quiz-backend
+spec:
+  selector:
+    app: quiz-backend
+  ports:
+    - protocol: TCP
+      port: 9192
+      targetPort: 9192
+  type: ClusterIP

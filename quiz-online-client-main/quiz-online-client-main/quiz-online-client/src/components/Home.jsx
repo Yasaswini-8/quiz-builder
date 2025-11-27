@@ -8,7 +8,7 @@ const Home = () => {
 				<div className="subject-showcase">
 					<div className="subject-card math-card">
 						<div className="subject-icon math-icon">
-							<div className="subject-image math-image"></div>
+							<div className="subject-image math-image">∑</div>
 						</div>
 						<h3>Mathematics</h3>
 						<p>Challenge your numerical skills</p>
@@ -16,7 +16,7 @@ const Home = () => {
 					
 					<div className="subject-card history-card">
 						<div className="subject-icon history-icon">
-							<div className="subject-image history-image"></div>
+							<div className="subject-image history-image">🏛</div>
 						</div>
 						<h3>History</h3>
 						<p>Explore the past</p>
@@ -24,7 +24,7 @@ const Home = () => {
 					
 					<div className="subject-card geography-card">
 						<div className="subject-icon geography-icon">
-							<div className="subject-image geography-image"></div>
+							<div className="subject-image geography-image">🌍</div>
 						</div>
 						<h3>Geography</h3>
 						<p>Discover the world</p>
@@ -46,7 +46,7 @@ const Home = () => {
 					justify-content: center;
 					align-items: center;
 					min-height: 80vh;
-					background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+					background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 					padding: 20px;
 					position: relative;
 					overflow: hidden;
@@ -136,36 +136,39 @@ const Home = () => {
 					border-radius: 50%;
 					background-size: cover;
 					background-position: center;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					font-size: 2rem;
+					color: white;
+					font-weight: bold;
 				}
 				
 				.math-icon {
-					background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-					position: relative;
-				}
-				
-				.math-image {
 					background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
 					position: relative;
 				}
 				
-				.history-icon {
-					background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-					position: relative;
+				.math-image::before {
+					content: '∑';
 				}
 				
-				.history-image {
+				.history-icon {
 					background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
 					position: relative;
 				}
 				
+				.history-image::before {
+					content: '🏛';
+				}
+				
 				.geography-icon {
-					background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+					background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 					position: relative;
 				}
 				
-				.geography-image {
-					background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-					position: relative;
+				.geography-image::before {
+					content: '🌍';
 				}
 				
 				.subject-card h3 {

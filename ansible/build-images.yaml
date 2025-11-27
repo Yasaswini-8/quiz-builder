@@ -1,0 +1,53 @@
+---
+- name: Build and Push Docker Images
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+    registry_url: "localhost:5000"
+    backend_image_name: "quiz-online-backend"
+    frontend_image_name: "quiz-online-frontend"
+    image_tag: "latest"
+
+  tasks:
+    - name: Build backend Docker image
+      docker_image:
+        name: "{{ registry_url }}/{{ backend_image_name }}:{{ image_tag }}"
+        tag: "{{ image_tag }}"
+        path: ../quiz-online-server-master
+        dockerfile: Dockerfile
+        force: yes
+        state: present
+        push: no
+
+    - name: Build frontend Docker image
+      docker_image:
+        name: "{{ registry_url }}/{{ frontend_image_name }}:{{ image_tag }}"
+        tag: "{{ image_tag }}"
+        path: ../quiz-online-client-main/quiz-online-client-main/quiz-online-client
+        dockerfile: Dockerfile
+        force: yes
+        state: present
+        push: no
+
+    - name: Tag backend image for registry
+      command: "docker tag {{ registry_url }}/{{ backend_image_name }}:{{ image_tag }} {{ registry_url }}/{{ backend_image_name }}:{{ image_tag }}"
+
+    - name: Tag frontend image for registry
+      command: "docker tag {{ registry_url }}/{{ frontend_image_name }}:{{ image_tag }} {{ registry_url }}/{{ frontend_image_name }}:{{ image_tag }}"
+
+    - name: Push backend image to registry
+      command: "docker push {{ registry_url }}/{{ backend_image_name }}:{{ image_tag }}"
+      when: registry_url != "localhost:5000"
+
+    - name: Push frontend image to registry
+      command: "docker push {{ registry_url }}/{{ frontend_image_name }}:{{ image_tag }}"
+      when: registry_url != "localhost:5000"
+
+    - name: Display image build completion message
+      debug:
+        msg: 
+          - "Docker images built successfully!"
+          - "Backend image: {{ registry_url }}/{{ backend_image_name }}:{{ image_tag }}"
+          - "Frontend image: {{ registry_url }}/{{ frontend_image_name }}:{{ image_tag }}"

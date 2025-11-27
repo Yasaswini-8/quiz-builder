@@ -1,0 +1,45 @@
+---
+- name: Ensure required directories exist
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - /tmp/quiz-app
+    - /tmp/quiz-app/k8s
+    - /tmp/quiz-app/ansible
+
+- name: Copy Kubernetes deployment files
+  copy:
+    src: "../../../k8s/"
+    dest: "/tmp/quiz-app/k8s/"
+    directory_mode: yes
+
+- name: Verify Docker is installed and running
+  command: docker version
+  register: docker_check
+  ignore_errors: yes
+
+- name: Fail if Docker is not available
+  fail:
+    msg: "Docker is not installed or not running. Please install Docker before proceeding."
+  when: docker_check.failed
+
+- name: Verify kubectl is installed
+  command: kubectl version --client
+  register: kubectl_check
+  ignore_errors: yes
+
+- name: Fail if kubectl is not available
+  fail:
+    msg: "kubectl is not installed or not in PATH. Please install kubectl before proceeding."
+  when: kubectl_check.failed
+
+- name: Verify Ansible Kubernetes module is installed
+  command: ansible-galaxy collection list kubernetes.core
+  register: ansible_k8s_check
+  ignore_errors: yes
+
+- name: Install Kubernetes Ansible collection if missing
+  command: ansible-galaxy collection install kubernetes.core
+  when: ansible_k8s_check.failed
