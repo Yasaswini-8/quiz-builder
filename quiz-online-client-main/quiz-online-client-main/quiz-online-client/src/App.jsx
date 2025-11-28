@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.min.css"
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom"
 import Home from "./components/Home"
 import QuizStepper from "./components/quiz/QuizStepper"
 import Quiz from "./components/quiz/Quiz"
@@ -12,25 +12,26 @@ import Admin from "./components/Admin"
 import Login from "./components/auth/Login"
 import Register from "./components/auth/Register"
 
-function App() {
+function AppContent() {
+	const location = useLocation();
+	const hideNavbar = location.pathname === '/login' || location.pathname === '/register';
+
 	return (
 		<main className="container-3d mt-5 mb-5">
-			<Router>
-				<Navbar />
-				<Routes>
-					<Route path="/" element={<Home />} />
-					<Route path="/quiz-stepper" element={<QuizStepper />} />
-					<Route path="/take-quiz" element={<Quiz />} />
-					<Route path="/login" element={<Login />} />
-					<Route path="/register" element={<Register />} />
-					<Route path="/admin" element={<Admin />} />
+			{!hideNavbar && <Navbar />}
+			<Routes>
+				<Route path="/" element={<Home />} />
+				<Route path="/quiz-stepper" element={<QuizStepper />} />
+				<Route path="/take-quiz" element={<Quiz />} />
+				<Route path="/login" element={<Login />} />
+				<Route path="/register" element={<Register />} />
+				<Route path="/admin" element={<Admin />} />
 
-					<Route path="/create-quiz" element={<AddQuestion />} />
-					<Route path="/update-quiz/:id" element={<UpdateQuestion />} />
-					<Route path="/all-quizzes" element={<GetAllQuiz />} />
-					<Route path="/quiz-result" element={<QuizResult />} />
-				</Routes>
-			</Router>
+				<Route path="/create-quiz" element={<AddQuestion />} />
+				<Route path="/update-quiz/:id" element={<UpdateQuestion />} />
+				<Route path="/all-quizzes" element={<GetAllQuiz />} />
+				<Route path="/quiz-result" element={<QuizResult />} />
+			</Routes>
 			
 			<style>{`
 				.container-3d {
@@ -108,7 +109,15 @@ function App() {
 				}
 			`}</style>
 		</main>
-	)
+	);
+}
+
+function App() {
+	return (
+		<Router>
+			<AppContent />
+		</Router>
+	);
 }
 
 export default App
